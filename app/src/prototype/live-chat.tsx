@@ -1,3 +1,4 @@
+import { zh, zhTpl } from "./i18n-zh";
 import { Markdown } from "./markdown";
 import { MessageContent } from "./message-content";
 import {
@@ -171,7 +172,7 @@ export function LiveChat(p: Props) {
         ))}
         {p.busy && (
           <article className="live-user">
-            <strong>You</strong>
+            <strong>{zh("You")}</strong>
             <p>{p.draft}</p>
           </article>
         )}
@@ -225,13 +226,13 @@ export function LiveChat(p: Props) {
         }}
       >
         <label className="sr-only" htmlFor="live-message">
-          Message {name}
+          {zhTpl("Message {0}", name)}
         </label>
         <textarea
           id="live-message"
           ref={textarea}
           rows={1}
-          placeholder={`Message ${name}…`}
+          placeholder={`${zhTpl("Message {0}", name)}…`}
           value={p.draft}
           maxLength={16000}
           aria-describedby="live-composer-hint"
@@ -258,11 +259,11 @@ export function LiveChat(p: Props) {
             onClick={p.onAttach}
           >
             <Icon name="attach" />
-            <span>Files</span>
+            <span>{zh("Files")}</span>
           </button>
           <label className="live-profile">
             <Icon name="soul" />
-            <span className="sr-only">Reasoning profile</span>
+            <span className="sr-only">{zh("Reasoning profile")}</span>
             <select
               title={
                 p.model
@@ -274,11 +275,11 @@ export function LiveChat(p: Props) {
               onChange={(event) => p.onProfile(event.target.value)}
             >
               <option value="default">
-                Agent default ({p.defaultProfile})
+                {zhTpl("Agent default ({0})", p.defaultProfile)}
               </option>
-              <option value="fast">Fast</option>
-              <option value="normal">Normal</option>
-              <option value="deep">Deep</option>
+              <option value="fast">{zh("Fast")}</option>
+              <option value="normal">{zh("Normal")}</option>
+              <option value="deep">{zh("Deep")}</option>
             </select>
           </label>
           <span className="live-model-name" title={p.model}>
@@ -295,24 +296,24 @@ export function LiveChat(p: Props) {
           ) : (
             <button
               className="primary-button live-send"
-              aria-label="Send message"
+              aria-label={zh("Send message")}
               disabled={p.needsRefresh || !p.draft.trim()}
             >
               <Icon name="arrow" />
-              <span>Send</span>
+              <span>{zh("Send")}</span>
             </button>
           )}
         </div>
       </form>
       <small id="live-composer-hint" className="live-composer-hint">
         <span className="live-keyboard-hint">
-          Enter to send · Shift + Enter for a new line
+          {zh("Enter to send · Shift + Enter for a new line")}
         </span>
-        <span className="live-touch-hint">Tap Send when you’re ready</span>
+        <span className="live-touch-hint">{zh("Tap Send when you’re ready")}</span>
         <span>
           {p.draft.length >= 14000
             ? `${p.draft.length.toLocaleString()} / 16,000`
-            : `Private to ${name}`}
+            : zhTpl("Private to {0}", name)}
         </span>
       </small>
     </div>

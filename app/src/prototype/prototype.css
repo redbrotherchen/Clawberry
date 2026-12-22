@@ -6609,13 +6609,11 @@ h2 {
   }
 }
 @media (max-width: 1149px) {
+  /* 手机/窄屏下隐藏“概览”卡片：它在内容流中高达 340px，会挡住聊天输入框。
+     桌面端（>=1150px）仍作为独立第三列显示。 */
+  .live-workspace-shell .live-insights-panel.context-panel,
   .live-workspace-shell .live-insights-panel {
-    position: static;
-    max-height: 280px;
-    overflow-y: auto;
-    margin: 12px 16px;
-    width: auto;
-    flex: 0 0 auto;
+    display: none !important;
   }
 }
 

@@ -1,3 +1,4 @@
+import { zh } from "./i18n-zh";
 import { useState } from "react";
 import { Icon } from "./shared";
 import {
@@ -22,9 +23,9 @@ export const defaultPreferences: Preferences = {
   timeFormat: "12",
 };
 const sections = [
-  { id: "general", name: "General", icon: "settings" },
-  { id: "models", name: "Claude & models", icon: "soul" },
-  { id: "notifications", name: "Notifications", icon: "activity" },
+  { id: "general", name: zh("General"), icon: "settings" },
+  { id: "models", name: zh("Claude & models"), icon: "soul" },
+  { id: "notifications", name: zh("Notifications"), icon: "activity" },
   { id: "calendar", name: "Calendar", icon: "calendar" },
   { id: "connection", name: "Connection & security", icon: "shield" },
 ] as const;
@@ -79,8 +80,8 @@ export function WorkspaceSettings({
   const current = sections.find((item) => item.id === section)!;
   return (
     <div className="settings-layout">
-      <nav className="settings-navigation" aria-label="Settings sections">
-        <span className="eyebrow">YOUR WORKSPACE</span>
+      <nav className="settings-navigation" aria-label={zh("Settings sections")}>
+        <span className="eyebrow">{zh("YOUR WORKSPACE")}</span>
         {sections.map((item) => (
           <button
             key={item.id}
@@ -102,7 +103,7 @@ export function WorkspaceSettings({
         <p>
           Made for you.
           <br />
-          Kept under your control.
+          {zh("Kept under your control.")}
         </p>
       </nav>
       <div className="settings-content">
@@ -122,8 +123,8 @@ export function WorkspaceSettings({
         {section === "general" && (
           <div className="settings-stack">
             <section className="settings-card">
-              <h3>Appearance</h3>
-              <p>Choose a comfortable workspace for your day.</p>
+              <h3>{zh("Appearance")}</h3>
+              <p>{zh("Choose a comfortable workspace for your day.")}</p>
               <div
                 className="appearance-choices"
                 role="group"
@@ -151,7 +152,7 @@ export function WorkspaceSettings({
                     </span>
                     <span>
                       <Icon name={value === "light" ? "sun" : "moon"} />
-                      {value === "light" ? "Light" : "Dark"}
+                      {value === "light" ? zh("Light") : zh("Dark")}
                       {theme === value && <Icon name="check" />}
                     </span>
                   </button>
@@ -160,30 +161,30 @@ export function WorkspaceSettings({
             </section>
             <section className="settings-card settings-link-card">
               <div>
-                <h3>Your AI, your choice</h3>
+                <h3>{zh("Your AI, your choice")}</h3>
                 <p>
-                  Configure Claude, model profiles, output limits, and budgets.
+                  {zh("Configure Claude, model profiles, output limits, and budgets.")}
                 </p>
               </div>
               <button
                 className="secondary-button"
                 onClick={() => setSection("models")}
               >
-                Manage models <Icon name="chevron" />
+                {zh("Manage models")} <Icon name="chevron" />
               </button>
             </section>
             <section className="settings-card">
-              <h3>Keyboard shortcuts</h3>
+              <h3>{zh("Keyboard shortcuts")}</h3>
               <div className="settings-row">
-                <span>Open Settings</span>
+                <span>{zh("Open Settings")}</span>
                 <kbd>⌘ / Ctrl + ,</kbd>
               </div>
               <div className="settings-row">
-                <span>Close dialogs or mobile navigation</span>
-                <kbd>Esc</kbd>
+                <span>{zh("Close dialogs or mobile navigation")}</span>
+                <kbd>{zh("Esc")}</kbd>
               </div>
               <div className="settings-row">
-                <span>Move between controls</span>
+                <span>{zh("Move between controls")}</span>
                 <kbd>Tab / Shift + Tab</kbd>
               </div>
             </section>
@@ -218,17 +219,17 @@ export function WorkspaceSettings({
               <div className="claude-connection-heading">
                 <span className="settings-claude-mark">C</span>
                 <div>
-                  <h3>Claude API</h3>
-                  <p>Anthropic · Direct API</p>
+                  <h3>{zh("Claude API")}</h3>
+                  <p>{zh("Anthropic · Direct API")}</p>
                 </div>
-                <span className="settings-badge">Not verified</span>
+                <span className="settings-badge">{zh("Not verified")}</span>
               </div>
               <div className="settings-row">
-                <span>Connection</span>
-                <strong>Gateway not connected</strong>
+                <span>{zh("Connection")}</span>
+                <strong>{zh("Gateway not connected")}</strong>
               </div>
               <div className="settings-row">
-                <span>API endpoint</span>
+                <span>{zh("API endpoint")}</span>
                 <code>api.anthropic.com</code>
               </div>
               <div className="workspace-form">
@@ -268,13 +269,13 @@ export function WorkspaceSettings({
             <section className="settings-card">
               <div className="settings-section-title">
                 <div>
-                  <h3>Model profiles</h3>
+                  <h3>{zh("Model profiles")}</h3>
                   <p>
                     Agents ask for an effort profile. You choose the model
                     behind it.
                   </p>
                 </div>
-                <span className="settings-badge">Local draft</span>
+                <span className="settings-badge">{zh("Local draft")}</span>
               </div>
               <div className="model-profile-list">
                 {profiles.map((profile) => (
@@ -359,7 +360,7 @@ export function WorkspaceSettings({
               </p>
             </section>
             <section className="settings-card workspace-form">
-              <h3>Usage budgets</h3>
+              <h3>{zh("Usage budgets")}</h3>
               <p>
                 Draft limits in US dollars. A zero budget blocks new usage.
                 Reaching a limit should surface a decision, without silently
@@ -431,7 +432,7 @@ export function WorkspaceSettings({
                 <strong>
                   {dirty ? "Unsaved model changes" : "Model draft"}
                 </strong>
-                <p>Saving here does not change the live runtime.</p>
+                <p>{zh("Saving here does not change the live runtime.")}</p>
               </div>
               <div className="task-controls">
                 <button
@@ -460,11 +461,11 @@ export function WorkspaceSettings({
         )}
         {section === "notifications" && (
           <section className="settings-card workspace-form">
-            <h3>Workspace notifications</h3>
+            <h3>{zh("Workspace notifications")}</h3>
             <label className="settings-toggle-row">
               <span>
-                <strong>Optional updates</strong>
-                <small>Show confirmations and sample activity toasts.</small>
+                <strong>{zh("Optional updates")}</strong>
+                <small>{zh("Show confirmations and sample activity toasts.")}</small>
               </span>
               <input
                 type="checkbox"
@@ -485,7 +486,7 @@ export function WorkspaceSettings({
         {section === "calendar" && (
           <div className="settings-stack">
             <section className="settings-card workspace-form">
-              <h3>Calendar preferences</h3>
+              <h3>{zh("Calendar preferences")}</h3>
               <label>
                 Week starts on
                 <select
@@ -497,8 +498,8 @@ export function WorkspaceSettings({
                     })
                   }
                 >
-                  <option value="sunday">Sunday</option>
-                  <option value="monday">Monday</option>
+                  <option value="sunday">{zh("Sunday")}</option>
+                  <option value="monday">{zh("Monday")}</option>
                 </select>
               </label>
               <label>
@@ -517,7 +518,7 @@ export function WorkspaceSettings({
                 </select>
               </label>
               <label className="settings-toggle-row">
-                <span>Show completed task deadlines</span>
+                <span>{zh("Show completed task deadlines")}</span>
                 <input
                   type="checkbox"
                   checked={preferences.showCompleted}
@@ -530,25 +531,25 @@ export function WorkspaceSettings({
                 />
               </label>
               <div className="settings-row">
-                <span>Time zone</span>
-                <strong>America/Edmonton</strong>
+                <span>{zh("Time zone")}</span>
+                <strong>{zh("America/Edmonton")}</strong>
               </div>
             </section>
             <section className="settings-card">
-              <h3>Calendar connection</h3>
+              <h3>{zh("Calendar connection")}</h3>
               <p>
                 Task deadlines appear in the workspace calendar. External
                 calendar synchronization and invitations need their reviewed
                 integration.
               </p>
-              <span className="settings-badge">External sync unavailable</span>
+              <span className="settings-badge">{zh("External sync unavailable")}</span>
             </section>
           </div>
         )}
         {section === "connection" && (
           <div className="settings-stack">
             <section className="settings-card">
-              <h3>Gateway connection</h3>
+              <h3>{zh("Gateway connection")}</h3>
               <p>
                 Connect your local gateway for real chat, tasks, and read-only
                 activity. Local development uses --local-ui with no token entry.
@@ -559,18 +560,18 @@ export function WorkspaceSettings({
               </button>
             </section>
             <section className="settings-card">
-              <h3>Credentials & approvals</h3>
+              <h3>{zh("Credentials & approvals")}</h3>
               <div className="settings-row">
-                <span>Credential enrollment</span>
-                <strong>Requires secure backend</strong>
+                <span>{zh("Credential enrollment")}</span>
+                <strong>{zh("Requires secure backend")}</strong>
               </div>
               <div className="settings-row">
-                <span>External writes</span>
+                <span>{zh("External writes")}</span>
                 <strong>n8n + TOTP</strong>
               </div>
               <div className="settings-row">
-                <span>Agent boundaries</span>
-                <strong>Approval required</strong>
+                <span>{zh("Agent boundaries")}</span>
+                <strong>{zh("Approval required")}</strong>
               </div>
               <p>
                 These protections are enforced by the runtime. Model settings

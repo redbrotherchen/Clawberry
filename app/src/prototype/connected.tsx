@@ -1,5 +1,6 @@
 import { ContextSummary } from "./context-summary";
 import { LiveChat } from "./live-chat";
+import { zh, zhTpl } from "./i18n-zh";
 import { LiveApprovals } from "./live-approvals";
 import { LiveMemory } from "./live-memory";
 import { LiveWatches } from "./live-watches";
@@ -75,10 +76,9 @@ export function ConnectedWorkspace({
       </a>
       {disconnected || (!token && !local) ? (
         <main className="connection-form" id="live-content" tabIndex={-1}>
-          <h1>Connect your workspace</h1>
+          <h1>{zh("Connect your workspace")}</h1>
           <p>
-            Real chat, tasks, and read-only activity use the same-origin paired
-            gateway. Vault enrollment remains unavailable.
+            真实对话、任务与只读动态使用同源配对网关。凭据登记暂不可用。
           </p>
           <form
             className="workspace-form"
@@ -94,7 +94,7 @@ export function ConnectedWorkspace({
           >
             {!local && (
               <label>
-                Paired gateway token
+                {zh("Paired gateway token")}
                 <input
                   type="password"
                   autoComplete="off"
@@ -104,7 +104,7 @@ export function ConnectedWorkspace({
                 />
               </label>
             )}
-            <button className="primary-button">Connect</button>
+            <button className="primary-button">{zh("Connect")}</button>
           </form>
           <button className="secondary-button" onClick={onOpenSample}>
             Open sample workspace
@@ -731,7 +731,7 @@ function LiveAgent({
         </div>
         <section className="sidebar-agents" aria-label="Connected agents">
           <div className="sidebar-agents-heading">
-            <h2>AGENTS</h2>
+            <h2>{zh("AGENTS")}</h2>
           </div>
           <div className="agent-switcher">
             {(["janet", "harley"] as Agent[]).map((agent) => (
@@ -753,7 +753,7 @@ function LiveAgent({
                   <span>
                     <strong>{displayOwner(agent)}</strong>
                     <small>
-                      {agent === "janet" ? "Work agent" : "Personal agent"}
+                      {agent === "janet" ? zh("Work agent") : zh("Personal agent")}
                     </small>
                   </span>
                 </button>
@@ -798,13 +798,13 @@ function LiveAgent({
               onClick={() => navigate(page)}
             >
               <Icon name={icon} />
-              {page}
+              {zh(page)}
             </button>
           ))}
         </nav>
         <div className="thread-nav">
           <div className="thread-label">
-            FOCUS THREADS
+            {zh("FOCUS THREADS")}
             <button
               aria-label="New Focus Thread"
               disabled={busy || mutationBusy || loading || !!error}
@@ -822,7 +822,7 @@ function LiveAgent({
             onClick={() => openThread("")}
           >
             <Icon name="chat" />
-            Main conversation
+            {zh("Main conversation")}
           </button>
           {threads.map((t) => (
             <button
@@ -839,20 +839,20 @@ function LiveAgent({
         <div className="sidebar-bottom">
           <div className="sandbox-note">
             <span className="sample-dot" />
-            Connected gateway<small>Private to {displayOwner(owner)}</small>
+            {zh("Connected gateway")}<small>{zhTpl("Private to {0}", displayOwner(owner))}</small>
           </div>
           <button
             className={`profile live-app-settings ${view === "Settings" ? "selected" : ""}`}
             aria-label="App settings"
             aria-current={view === "Settings" ? "page" : undefined}
-            title="App settings (⌘ / Ctrl + ,)"
+            title={zh("App settings") + " (⌘ / Ctrl + ,)"}
             onClick={() => navigate("Settings")}
             disabled={busy || mutationBusy || historyBusy || appearanceBusy}
           >
             <span className="profile-avatar">M</span>
             <span>
-              <strong>App settings</strong>
-              <small>User · Global preferences</small>
+              <strong>{zh("App settings")}</strong>
+              <small>{zh("User · Global preferences")}</small>
             </span>
             <Icon name="gear" />
           </button>
@@ -886,17 +886,17 @@ function LiveAgent({
               {view === "Chat"
                 ? (currentThread?.title ?? displayOwner(owner))
                 : view === "Settings"
-                  ? "App settings"
+                  ? zh("App settings")
                   : view === "Agent settings"
                     ? `${displayOwner(owner)} settings`
                     : view}
             </h1>
             <small>
               {view === "Settings"
-                ? "Workspace preferences and model routing"
+                ? zh("Workspace preferences and model routing")
                 : view === "Agent settings"
-                  ? `${displayOwner(owner)}’s identity, memory and skills`
-                  : `Live workspace · ${displayOwner(owner)}`}
+                  ? zhTpl("{0}’s identity, memory and skills", displayOwner(owner))
+                  : zhTpl("Live workspace · {0}", displayOwner(owner))}
             </small>
           </div>
           <div className="live-header-actions">
@@ -906,8 +906,8 @@ function LiveAgent({
               <button
                 type="button"
                 className="icon-button live-refresh"
-                aria-label="Refresh history and data"
-                title="Refresh history and data"
+                aria-label={zh("Refresh history and data")}
+                title={zh("Refresh history and data")}
                 disabled={busy || mutationBusy || historyBusy || loading}
                 onClick={() => setReload((n) => n + 1)}
               >
@@ -943,7 +943,7 @@ function LiveAgent({
               disabled={busy || mutationBusy || historyBusy || appearanceBusy}
             >
               <Icon name="disconnect" />
-              <span>Disconnect</span>
+              <span>{zh("Disconnect")}</span>
             </button>
           </div>
         </header>
@@ -972,9 +972,7 @@ function LiveAgent({
               {configurationError && <p role="status">{configurationError}</p>}
               {runtimeStatus && !runtimeStatus.credential_configured && (
                 <p className="live-setup-notice" role="status">
-                  Claude is not configured. Add ANTHROPIC_API_KEY to .env.local
-                  and restart the local runtime. Saved tasks and settings are
-                  available.
+                  Claude 未配置。请将 ANTHROPIC_API_KEY 添加到 .env.local 并重启本地运行时。已保存的任务和设置仍可使用。
                 </p>
               )}
 
@@ -1199,13 +1197,13 @@ function LiveAgent({
                     )}
                   {view === "Files" && (
                     <section aria-label="Conversation files">
-                      <h2>Files</h2>
+                      <h2>{zh("Files")}</h2>
                       <p>
                         Choose a Focus Thread to upload files, download
                         attachments, and inspect source evidence.
                       </p>
                       {!threads.length && (
-                        <p>Create a Focus Thread to attach your first file.</p>
+                        <p>{zh("Create a Focus Thread to attach your first file.")}</p>
                       )}
                       <div
                         className="live-file-folders"
@@ -1225,7 +1223,7 @@ function LiveAgent({
                           >
                             <Icon name="file" />
                             <span>{item.title}</span>
-                            <small>Project folder</small>
+                            <small>{zh("Project folder")}</small>
                           </button>
                         ))}
                       </div>
@@ -1252,7 +1250,7 @@ function LiveAgent({
                   )}
                   {view === "Focus Threads" && (
                     <section aria-label="Owned Focus Threads">
-                      <h2>Your Focus Threads</h2>
+                      <h2>{zh("Your Focus Threads")}</h2>
                       <button
                         className="primary-button"
                         onClick={() => {
@@ -1346,9 +1344,9 @@ function LiveAgent({
                             value={taskStatus}
                             onChange={(e) => setTaskStatus(e.target.value)}
                           >
-                            <option value="active">Active</option>
-                            <option value="completed">Completed</option>
-                            <option value="all">All tasks</option>
+                            <option value="active">{zh("Active")}</option>
+                            <option value="completed">{zh("Completed")}</option>
+                            <option value="all">{zh("All tasks")}</option>
                           </select>
                         </label>
                       </div>
@@ -1453,7 +1451,7 @@ function LiveAgent({
                       className="live-activity"
                       aria-label="Live activity"
                     >
-                      <h2>Activity</h2>
+                      <h2>{zh("Activity")}</h2>
                       <LiveWatches
                         key={owner}
                         token={token}
@@ -1471,9 +1469,9 @@ function LiveAgent({
                         </article>
                       ))}
                       {!activity.events.length && (
-                        <p>No recorded activity yet.</p>
+                        <p>{zh("No recorded activity yet.")}</p>
                       )}
-                      <h2>Workers</h2>
+                      <h2>{zh("Workers")}</h2>
                       {activity.workers.map((worker) => (
                         <p key={worker.id}>
                           {worker.role ?? worker.id} · {worker.status} · Task{" "}
@@ -1493,7 +1491,7 @@ function LiveAgent({
             aria-label="Agent dashboard and subagents"
           >
             <div className="context-heading">
-              <span>AT A GLANCE</span>
+              <span>{zh("AT A GLANCE")}</span>
             </div>
             <ContextSummary
               tasksUnavailable={loading || !!error || taskRefreshError}

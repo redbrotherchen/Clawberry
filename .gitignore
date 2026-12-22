@@ -5,7 +5,7 @@
 .wt-pr37/
 .vercel
 /app/node_modules
-/app/dist/
+# /app/dist/  (tracked: deployment build output)
 
 # Local, short-lived acceptance approval payloads
 /deploy/email-read-exception-*.json

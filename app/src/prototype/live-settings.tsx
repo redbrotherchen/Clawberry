@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { request, isLoopbackHost, type Agent } from "../api";
 import { claudeModels } from "./model-settings";
 import { Icon } from "./shared";
+import { zh } from "./i18n-zh";
 export type Versioned<T> = { revision: number; value: T };
 export type ModelProfile = {
   provider: string;
@@ -188,65 +189,65 @@ export function LiveSettings({
     return () => window.removeEventListener("beforeunload", leave);
   }, [dirty]);
   const title = owner
-    ? `${owner === "janet" ? "Janet" : "Harley"} settings`
+    ? `${owner === "janet" ? "Janet" : "Harley"} ${zh("settings")}`
     : "App settings";
   const choices = owner
     ? ([
         {
           id: "general",
-          label: "Identity & memory",
+          label: zh("Identity & memory"),
           icon: "soul",
-          description: "The guidance and notes for this agent.",
+          description: zh("The guidance and notes for this agent."),
         },
         {
           id: "skills",
-          label: "Skills",
+          label: zh("Skills"),
           icon: "skills",
           description: "Reusable instructions for this agent’s work.",
         },
         {
           id: "credentials",
-          label: "Credentials",
+          label: zh("Credentials"),
           icon: "lock",
-          description: "Credential setup for this agent, kept outside chat.",
+          description: zh("Credential setup for this agent, kept outside chat."),
         },
         {
           id: "access",
-          label: "Access & boundaries",
+          label: zh("Access & boundaries"),
           icon: "shield",
-          description: "The boundaries that keep you in control.",
+          description: zh("The boundaries that keep you in control."),
         },
       ] as const)
     : ([
         {
           id: "general",
-          label: "General",
+          label: zh("General"),
           icon: "settings",
-          description: "A workspace that works the way you do.",
+          description: zh("A workspace that works the way you do."),
         },
         {
           id: "models",
           label: "Claude & models",
           icon: "soul",
-          description: "Choose the models behind your assistants.",
+          description: zh("Choose the models behind your assistants."),
         },
         {
           id: "notifications",
           label: "Notifications",
           icon: "activity",
-          description: "Choose how your workspace keeps you informed.",
+          description: zh("Choose how your workspace keeps you informed."),
         },
         {
           id: "calendar",
           label: "Calendar",
           icon: "calendar",
-          description: "Your preferred view of dates and deadlines.",
+          description: zh("Your preferred view of dates and deadlines."),
         },
         {
           id: "connection",
           label: "Connection & security",
           icon: "shield",
-          description: "Your local connection and security boundaries.",
+          description: zh("Your local connection and security boundaries."),
         },
       ] as const);
   const current = choices.find((item) => item.id === section) ?? choices[0];
@@ -298,10 +299,10 @@ export function LiveSettings({
     <div className="settings-layout live-settings-layout">
       <nav
         className="settings-navigation"
-        aria-label={owner ? `${owner} settings sections` : "Settings sections"}
+        aria-label={owner ? `${owner} settings sections` : zh("Settings sections")}
       >
         <span className="eyebrow">
-          {owner ? `${owner} ONLY` : "YOUR WORKSPACE"}
+          {owner ? `${owner} ONLY` : zh("YOUR WORKSPACE")}
         </span>
         {choices.map(({ id, label, icon }) => (
           <button
@@ -316,9 +317,9 @@ export function LiveSettings({
           </button>
         ))}
         <p>
-          {owner ? "Private to this agent." : "Made for you."}
+          {owner ? zh("Private to this agent.") : zh("Made for you.")}
           <br />
-          Kept under your control.
+          {zh("Kept under your control.")}
         </p>
       </nav>
       <form className="settings-content workspace-form" onSubmit={save}>
@@ -345,8 +346,8 @@ export function LiveSettings({
           {!owner && section === "general" && (
             <div className="settings-stack">
               <section className="settings-card">
-                <h3>Appearance</h3>
-                <p>Choose a comfortable workspace for your day.</p>
+                <h3>{zh("Appearance")}</h3>
+                <p>{zh("Choose a comfortable workspace for your day.")}</p>
                 <div
                   className="appearance-choices"
                   role="group"
@@ -357,7 +358,7 @@ export function LiveSettings({
                       key={value}
                       type="button"
                       className={`appearance-choice ${app.preferences.theme === value ? "selected" : ""}`}
-                      aria-label={`${value === "light" ? "Light" : "Dark"} theme`}
+                      aria-label={`${value === "light" ? zh("Light") : zh("Dark")} theme`}
                       aria-pressed={app.preferences.theme === value}
                       onClick={() => updatePrefs({ theme: value })}
                     >
@@ -374,7 +375,7 @@ export function LiveSettings({
                       </span>
                       <span>
                         <Icon name={value === "light" ? "sun" : "moon"} />
-                        {value === "light" ? "Light" : "Dark"}
+                        {value === "light" ? zh("Light") : zh("Dark")}
                         {app.preferences.theme === value && (
                           <Icon name="check" />
                         )}
@@ -385,9 +386,9 @@ export function LiveSettings({
               </section>
               <section className="settings-card settings-link-card">
                 <div>
-                  <h3>Your AI, your choice</h3>
+                  <h3>{zh("Your AI, your choice")}</h3>
                   <p>
-                    Configure Claude, model profiles, output limits and budgets.
+                    {zh("Configure Claude, model profiles, output limits and budgets.")}
                   </p>
                 </div>
                 <button
@@ -395,45 +396,44 @@ export function LiveSettings({
                   className="secondary-button"
                   onClick={() => setSection("models")}
                 >
-                  Manage models <Icon name="chevron" />
+                  {zh("Manage models")} <Icon name="chevron" />
                 </button>
               </section>
               <section className="settings-card">
-                <h3>Keyboard shortcuts</h3>
+                <h3>{zh("Keyboard shortcuts")}</h3>
                 <div className="settings-row">
-                  <span>Open App settings</span>
+                  <span>{zh("Open App settings")}</span>
                   <kbd>⌘ / Ctrl + ,</kbd>
                 </div>
                 <div className="settings-row">
-                  <span>Close dialogs or mobile navigation</span>
-                  <kbd>Esc</kbd>
+                  <span>{zh("Close dialogs or mobile navigation")}</span>
+                  <kbd>{zh("Esc")}</kbd>
                 </div>
                 <div className="settings-row">
-                  <span>Move between controls</span>
+                  <span>{zh("Move between controls")}</span>
                   <kbd>Tab / Shift + Tab</kbd>
                 </div>
               </section>
               <p className="settings-footnote">
-                Choose Save settings to apply your preferences across the
-                workspace.
+                {zh("Choose Save settings to apply your preferences across the workspace.")}
               </p>
             </div>
           )}
           {!owner && section === "connection" && (
             <div className="settings-stack">
               <section className="settings-card">
-                <h3>Workspace connection</h3>
+                <h3>{zh("Workspace connection")}</h3>
                 <p>
                   {isLoopbackHost(location.hostname)
                     ? "Connected through your local development gateway."
                     : "Connected through the paired workspace gateway."}
                 </p>
                 <div className="settings-row">
-                  <span>Gateway</span>
+                  <span>{zh("Gateway")}</span>
                   <code>{location.origin}</code>
                 </div>
                 <div className="settings-row">
-                  <span>Claude credential</span>
+                  <span>{zh("Claude credential")}</span>
                   <strong>
                     {status
                       ? status.credential_configured
@@ -443,7 +443,7 @@ export function LiveSettings({
                   </strong>
                 </div>
                 <div className="settings-row">
-                  <span>Credential source</span>
+                  <span>{zh("Credential source")}</span>
                   <strong>
                     {status?.credential_source === "environment"
                       ? "Local environment"
@@ -461,7 +461,7 @@ export function LiveSettings({
                 </p>
               </section>
               <section className="settings-card">
-                <h3>You stay in control</h3>
+                <h3>{zh("You stay in control")}</h3>
                 <p>
                   Janet and Harley keep separate workspaces and memory. Agent
                   settings cannot grant tool access or change these boundaries.
@@ -481,7 +481,7 @@ export function LiveSettings({
           )}
           {!owner && section === "notifications" && (
             <section className="settings-card">
-              <h3>Notifications</h3>
+              <h3>{zh("Notifications")}</h3>
               <label>
                 <input
                   type="checkbox"
@@ -500,7 +500,7 @@ export function LiveSettings({
           )}
           {!owner && section === "calendar" && (
             <section className="settings-card">
-              <h3>Calendar preferences</h3>
+              <h3>{zh("Calendar preferences")}</h3>
               <label>
                 Week starts
                 <select
@@ -511,8 +511,8 @@ export function LiveSettings({
                     })
                   }
                 >
-                  <option value="sunday">Sunday</option>
-                  <option value="monday">Monday</option>
+                  <option value="sunday">{zh("Sunday")}</option>
+                  <option value="monday">{zh("Monday")}</option>
                 </select>
               </label>
               <label>
@@ -545,7 +545,7 @@ export function LiveSettings({
           {!owner && section === "models" && (
             <>
               <section className="settings-card">
-                <h3>Claude API</h3>
+                <h3>{zh("Claude API")}</h3>
                 <p>
                   {status?.credential_configured
                     ? `Credential configured through ${status.credential_source}.`
@@ -558,7 +558,7 @@ export function LiveSettings({
                 </p>
               </section>
               <section className="settings-card">
-                <h3>Model profiles</h3>
+                <h3>{zh("Model profiles")}</h3>
                 {(["fast", "normal", "deep"] as const).map((profile) => (
                   <div key={profile} className="live-model-profile">
                     <h4>{profile}</h4>
@@ -650,7 +650,7 @@ export function LiveSettings({
                 </p>
               </section>
               <section className="settings-card">
-                <h3>Usage budgets</h3>
+                <h3>{zh("Usage budgets")}</h3>
                 {(
                   [
                     ["agent_daily_microusd", "Daily budget per agent"],
@@ -692,7 +692,7 @@ export function LiveSettings({
           )}
           {owner && section === "general" && (
             <section className="settings-card">
-              <h3>Identity & memory</h3>
+              <h3>{zh("Identity & memory")}</h3>
               <label>
                 Default reasoning profile
                 <select
@@ -743,12 +743,12 @@ export function LiveSettings({
           )}
           {owner && section === "skills" && (
             <section className="settings-card">
-              <h3>Skills</h3>
+              <h3>{zh("Skills")}</h3>
               <p>
                 Saved skill instructions guide this agent. Files remain text;
                 scripts are never executed automatically.
               </p>
-              {!agent.skills.length && <p>No skills yet.</p>}
+              {!agent.skills.length && <p>{zh("No skills yet.")}</p>}
               {agent.skills.map((skill, index) => (
                 <details key={skill.id}>
                   <summary>{skill.name}</summary>
@@ -903,7 +903,7 @@ export function LiveSettings({
                     ...agent.skills,
                     {
                       id: crypto.randomUUID(),
-                      name: "New skill",
+                      name: zh("New skill"),
                       description: "",
                       files: [
                         { path: "SKILL.md", content: "# Instructions\n" },
@@ -918,15 +918,15 @@ export function LiveSettings({
           )}
           {owner && section === "credentials" && (
             <section className="settings-card">
-              <h3>{owner === "janet" ? "Janet" : "Harley"}’s credentials</h3>
+              <h3>{owner === "janet" ? "Janet" : "Harley"} {zh("credentials")}</h3>
               <p>
                 Integration credentials belong to this agent’s secret scope.
                 Credential references and enrollment are not yet connected to
                 this page.
               </p>
               <div className="settings-row">
-                <span>Credential enrollment</span>
-                <strong>Not available yet</strong>
+                <span>{zh("Credential enrollment")}</span>
+                <strong>{zh("Not available yet")}</strong>
               </div>
               <p>
                 Shared Claude configuration is in App settings → Claude &
@@ -940,7 +940,7 @@ export function LiveSettings({
           )}
           {owner && section === "access" && (
             <section className="settings-card">
-              <h3>Access & boundaries</h3>
+              <h3>{zh("Access & boundaries")}</h3>
               <p>
                 These settings grant no new tools, credentials, cross-agent
                 access or external writes. Policy, Guard and TOTP remain
@@ -956,17 +956,17 @@ export function LiveSettings({
         <div className="settings-save-bar live-settings-save-bar">
           <div>
             <strong>
-              {dirty ? "Unsaved changes" : "Settings are up to date"}
+              {dirty ? zh("Unsaved changes") : zh("Settings are up to date")}
             </strong>
             <p>
               {owner
-                ? "Applies only to this agent."
-                : "Applies to your workspace."}
+                ? zh("Applies only to this agent.")
+                : zh("Applies to your workspace.")}
             </p>
           </div>
           <div className="task-controls">
             <button className="primary-button" disabled={!dirty || busy}>
-              {busy ? "Saving…" : "Save settings"}
+              {busy ? "Saving…" : zh("Save settings")}
             </button>
             <button
               type="button"
@@ -980,11 +980,11 @@ export function LiveSettings({
                 settings.retry();
               }}
             >
-              Reload settings
+              {zh("Reload settings")}
             </button>
           </div>
         </div>
-        {dirty && <p role="status">Unsaved changes</p>}
+        {dirty && <p role="status">{zh("Unsaved changes")}</p>}
         {message && <p role="status">{message}</p>}
         {error && <p role="alert">{error}</p>}
       </form>
